@@ -5,21 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReflectTTS Demo</title>
 <style>
-  :root { --bg:#fafafa; --fg:#1a1a1a; --muted:#666; --link:#0b5fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#111; --fg:#eee; --muted:#999; --link:#7aa7ff; } }
+  :root { --bg:#fafaf9; --card:#fff; --fg:#1c1917; --muted:#57534e; --line:#e7e5e4;
+          --accent:#2563eb; --accent-bg:#eff6ff; --link:#1d4ed8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121212; --card:#1c1c1c; --fg:#ececec; --muted:#a3a3a3; --line:#2e2e2e;
+            --accent:#60a5fa; --accent-bg:#172033; --link:#93c5fd; }
+  }
+  * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--fg);
-         font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:64px 16px; }
-  h1 { font-size:1.6rem; line-height:1.3; margin:0 0 12px; }
-  p { color:var(--muted); margin:0 0 12px; }
+         font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:48px 16px 80px; }
+  h1 { font-size:1.7rem; line-height:1.3; margin:0 0 8px; }
+  .sub { color:var(--muted); margin:0 0 4px; }
   a { color:var(--link); }
+  .pipeline { font-family:ui-monospace,monospace; font-size:.9rem; background:var(--card);
+              border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin:20px 0 32px;
+              overflow-x:auto; white-space:nowrap; }
+  .sample { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:20px; margin:0 0 24px; }
+  .sample header { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 12px; margin-bottom:8px; }
+  .sample h2 { font-size:1.2rem; margin:0; }
+  .tag { font-size:.8rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 10px; }
+  h3 { font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:16px 0 4px; }
+  .instr, .text { margin:0; }
+  .text { font-style:italic; }
+  .attrs { display:grid; grid-template-columns:max-content 1fr; gap:2px 12px; margin:0; font-size:.92rem; }
+  .attrs dt { color:var(--muted); }
+  .attrs dd { margin:0; }
+  .clips { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:20px; }
+  .clip { margin:0; padding:10px; border:1px solid var(--line); border-radius:8px; }
+  .clip.ours { border-color:var(--accent); background:var(--accent-bg); }
+  .clip figcaption { font-size:.88rem; font-weight:600; margin-bottom:6px; }
+  .clip.ours figcaption { color:var(--accent); }
+  audio { width:100%; }
+  .critique { margin-top:16px; color:var(--muted); font-size:.92rem; }
+  .critique summary { cursor:pointer; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:40px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Listen, Critique, and Refine: RL-Based Self-Refinement for Instruction-Following Speech Synthesis</h1>
-  <p>Audio samples coming soon.</p>
-  <p>Code: <a href="https://github.com/CheeEn-Yu/ReflectTTS">github.com/CheeEn-Yu/ReflectTTS</a></p>
+  <p class="sub">Audio samples · Code: <a href="https://github.com/CheeEn-Yu/ReflectTTS">github.com/CheeEn-Yu/ReflectTTS</a></p>
+  <div class="pipeline">instruction + text &rarr; v1 audio &rarr; self-critique &rarr; v2 audio</div>
+
+<section class="sample">
+  <header><h2>Sample 1</h2><span class="tag">APS · Acoustic-Parameter Specification</span></header>
+  <h3>Instruction</h3>
+  <dl class="attrs"><dt>gender</dt><dd>Male.</dd><dt>pitch</dt><dd>Deep male pitch, rises with urgency.</dd><dt>speed</dt><dd>Initially rapid commands, slows for specific instruction, then very fast urgent warnings.</dd><dt>volume</dt><dd>Consistently loud and commanding, escalating to shouting during warnings.</dd><dt>age</dt><dd>Middle-aged to older adult.</dd><dt>clarity</dt><dd>Clear articulation, slightly strained under pressure.</dd><dt>fluency</dt><dd>Fluent and direct.</dd><dt>accent</dt><dd>American English.</dd><dt>texture</dt><dd>Gravelly and commanding.</dd><dt>emotion</dt><dd>Authoritative command shifting to urgent alarm.</dd><dt>tone</dt><dd>Instructive turning increasingly frantic.</dd><dt>personality</dt><dd>Authoritative, assertive, stressed under pressure.</dd></dl>
+  <h3>Text</h3>
+  <p class="text">“Come on. Power up. Firewall thrust. Max torque. Max torque. All right. Looking good. Hold me wide, Dusty. Max rate now. Your nose is too high. Get your nose down. You&#x27;re going to stall. He&#x27;s off the pitch. Nose down.”</p>
+  <div class="clips"><figure class="clip"><figcaption>Step-Audio-2-mini</figcaption><audio controls preload="metadata" src="audio/sample1_original.wav"></audio></figure><figure class="clip"><figcaption>RL one-hop</figcaption><audio controls preload="metadata" src="audio/sample1_onehop.wav"></audio></figure><figure class="clip ours"><figcaption>Ours (two-hop refine)</figcaption><audio controls preload="metadata" src="audio/sample1_twohop.wav"></audio></figure></div>
+  <details class="critique"><summary>Self-critique (coming soon)</summary>
+    <p>The model's first-pass audio and its textual self-critique will be added here.</p>
+  </details>
+</section>
+
+<section class="sample">
+  <header><h2>Sample 2</h2><span class="tag">APS · Acoustic-Parameter Specification</span></header>
+  <h3>Instruction</h3>
+  <dl class="attrs"><dt>gender</dt><dd>Male.</dd><dt>pitch</dt><dd>Low and stable male pitch.</dd><dt>speed</dt><dd>Rapid and energetic pace.</dd><dt>volume</dt><dd>Slightly elevated conversational volume.</dd><dt>age</dt><dd>Young adult to early middle-aged.</dd><dt>clarity</dt><dd>High clarity with distinct articulation.</dd><dt>fluency</dt><dd>Highly fluent with smooth delivery.</dd><dt>accent</dt><dd>General American English.</dd><dt>texture</dt><dd>Bright and somewhat forceful vocal texture.</dd><dt>emotion</dt><dd>Slightly exasperated and questioning.</dd><dt>tone</dt><dd>Assertive and slightly incredulous tone.</dd><dt>personality</dt><dd>Direct and confident.</dd></dl>
+  <h3>Text</h3>
+  <p class="text">“So she had a couple boys come over and do her chores. You&#x27;ve been doing stuff like that your whole life.”</p>
+  <div class="clips"><figure class="clip"><figcaption>Step-Audio-2-mini</figcaption><audio controls preload="metadata" src="audio/sample2_original.wav"></audio></figure><figure class="clip"><figcaption>RL one-hop</figcaption><audio controls preload="metadata" src="audio/sample2_onehop.wav"></audio></figure><figure class="clip ours"><figcaption>Ours (two-hop refine)</figcaption><audio controls preload="metadata" src="audio/sample2_twohop.wav"></audio></figure></div>
+  <details class="critique"><summary>Self-critique (coming soon)</summary>
+    <p>The model's first-pass audio and its textual self-critique will be added here.</p>
+  </details>
+</section>
+
+<section class="sample">
+  <header><h2>Sample 3</h2><span class="tag">DSD · Descriptive-Style Directive</span></header>
+  <h3>Instruction</h3>
+  <p class="instr">Embrace a commanding vocal presence with a rapid tempo that gradually relaxes into a lively discussion, ensuring each phrase ends with a decisive pitch drop that reflects the middle-aged male&#x27;s assertive decorum.</p>
+  <h3>Text</h3>
+  <p class="text">“There&#x27;s your smoking gun, Margaret. I&#x27;m going to need fries and catch up to getting shrills.”</p>
+  <div class="clips"><figure class="clip"><figcaption>Step-Audio-2-mini</figcaption><audio controls preload="metadata" src="audio/sample3_original.wav"></audio></figure><figure class="clip"><figcaption>RL one-hop</figcaption><audio controls preload="metadata" src="audio/sample3_onehop.wav"></audio></figure><figure class="clip ours"><figcaption>Ours (two-hop refine)</figcaption><audio controls preload="metadata" src="audio/sample3_twohop.wav"></audio></figure></div>
+  <details class="critique"><summary>Self-critique (coming soon)</summary>
+    <p>The model's first-pass audio and its textual self-critique will be added here.</p>
+  </details>
+</section>
+
+<section class="sample">
+  <header><h2>Sample 4</h2><span class="tag">DSD · Descriptive-Style Directive</span></header>
+  <h3>Instruction</h3>
+  <p class="instr">Incorporate a high-energy tone with a slightly tense quality, ensuring that the rapid speech is delivered with exceptional fluency and no pauses, giving a sense of urgency.</p>
+  <h3>Text</h3>
+  <p class="text">“That&#x27;s it, America. Go vote. Thanks to the judges. Thanks to Quentin Tarantino for being here. Tomorrow, a special night and time with the results, 8 o&#x27;clock live. Stay tuned for the O.C. Secret. Out!”</p>
+  <div class="clips"><figure class="clip"><figcaption>Step-Audio-2-mini</figcaption><audio controls preload="metadata" src="audio/sample4_original.wav"></audio></figure><figure class="clip"><figcaption>RL one-hop</figcaption><audio controls preload="metadata" src="audio/sample4_onehop.wav"></audio></figure><figure class="clip ours"><figcaption>Ours (two-hop refine)</figcaption><audio controls preload="metadata" src="audio/sample4_twohop.wav"></audio></figure></div>
+  <details class="critique"><summary>Self-critique (coming soon)</summary>
+    <p>The model's first-pass audio and its textual self-critique will be added here.</p>
+  </details>
+</section>
+
+<section class="sample">
+  <header><h2>Sample 5</h2><span class="tag">RP · Role-Play</span></header>
+  <h3>Instruction</h3>
+  <p class="instr">How about sounding urgent but clear, like someone really trying to get everyone’s attention at a family gathering with a commanding shout?</p>
+  <h3>Text</h3>
+  <p class="text">“Lois! Lois, come on, I can&#x27;t be late for work!”</p>
+  <div class="clips"><figure class="clip"><figcaption>Step-Audio-2-mini</figcaption><audio controls preload="metadata" src="audio/sample5_original.wav"></audio></figure><figure class="clip"><figcaption>RL one-hop</figcaption><audio controls preload="metadata" src="audio/sample5_onehop.wav"></audio></figure><figure class="clip ours"><figcaption>Ours (two-hop refine)</figcaption><audio controls preload="metadata" src="audio/sample5_twohop.wav"></audio></figure></div>
+  <details class="critique"><summary>Self-critique (coming soon)</summary>
+    <p>The model's first-pass audio and its textual self-critique will be added here.</p>
+  </details>
+</section>
+
+<section class="sample">
+  <header><h2>Sample 6</h2><span class="tag">RP · Role-Play</span></header>
+  <h3>Instruction</h3>
+  <p class="instr">Speak as an impassioned activist, your voice booming with righteous anger, pausing purposefully to emphasize the urgency of your message.</p>
+  <h3>Text</h3>
+  <p class="text">“Never in my political life, never in over 40 years of electioneering, have I ever come across such a concerted campaign of slurs and smears. This campaign has been a disgrace to the press, a disgrace to the Tory candidate and her party, and a disgrace to British politics.”</p>
+  <div class="clips"><figure class="clip"><figcaption>Step-Audio-2-mini</figcaption><audio controls preload="metadata" src="audio/sample6_original.wav"></audio></figure><figure class="clip"><figcaption>RL one-hop</figcaption><audio controls preload="metadata" src="audio/sample6_onehop.wav"></audio></figure><figure class="clip ours"><figcaption>Ours (two-hop refine)</figcaption><audio controls preload="metadata" src="audio/sample6_twohop.wav"></audio></figure></div>
+  <details class="critique"><summary>Self-critique (coming soon)</summary>
+    <p>The model's first-pass audio and its textual self-critique will be added here.</p>
+  </details>
+</section>
+  <footer>Instructions and texts are from the InstructTTSEval English test set. All three systems use the same speaker reference.</footer>
 </main>
 </body>
 </html>
